@@ -353,14 +353,15 @@ def test_trade_generic_first_ignores_same_season_slot(sleeper_snapshot: dict) ->
     assigned = _assigned_pick(draft, round_number=1, roster_id=3)
     assert assigned["draft_slot"] == 2
     assert assigned["pick_no"] == 2
-    names = {row["player"]["name"] for row in _values()}
+    values = _values()
+    names = {row["player"]["name"] for row in values}
     assert {
         "2027 1st",
         "2027 1st (Early)",
         "2027 1st (Mid)",
         "2027 1st (Late)",
     } <= names
-    result = _trade(snapshot, ["2027 1st (via Mike Johnson)"], ["Jaylen Wright"])
+    result = _trade(snapshot, ["2027 1st (via Mike Johnson)"], ["Jaylen Wright"], values)
     asset = _pick_asset(result, "pick_2027_r1_orig3")
     assert result.value_math is not None
     assert asset["value"] == 4100
@@ -479,9 +480,10 @@ def test_trade_partial_band_rows_stay_a_range_not_mid_or_static(
             ("Mid=1100", "1200"),
         ),
     )
+    values = _values()
     for drop_labels, low, high, present, absent in cases:
-        values = _drop_band_labels(_values(), "2028 2nd", drop_labels)
-        result = _trade(snapshot, ["2028 2nd"], ["Jaylen Wright"], values)
+        case_values = _drop_band_labels(values, "2028 2nd", drop_labels)
+        result = _trade(snapshot, ["2028 2nd"], ["Jaylen Wright"], case_values)
         asset = _pick_asset(result, "pick_2028_r2_")
         band = _band_explanation(result)
         assert result.value_math is not None
