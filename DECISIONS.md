@@ -135,3 +135,13 @@ Why this one: one number for an unverified trigger, alternative, or swap is a li
 ## 2026-09-22 — v0.3.0 is the next developer prerelease of main
 
 `v0.3.0` is the developer prerelease of `main` after overlay [#25](https://github.com/KingInYellows/yellow-sleeper/pull/25) (`68d3ddef299c63385ab3c4b660916428f6647e7d`) and ranges [#26](https://github.com/KingInYellows/yellow-sleeper/pull/26) (`e3b4c02`). Tag `v0.2.0` stays on `617427ff`.
+
+## 2026-12-08 — No published FantasyCalc slot cutoff
+
+Decision: Early, Mid, and Late are separate priced picks. No numeric cutoff is published for any league size. A known draft slot or assigned pick number does not select a band. The unlabeled `{season} {ordinal}` row is not Mid. Slot picking stays future until FantasyCalc publishes a cutoff.
+
+Checked against FantasyCalc public docs and `GET /values/current` on 2026-12-08.
+
+Alternatives considered: leave the 2026-09-21 Early/Mid/Late range rule as the last word, with no later entry for a known draft slot or assigned pick number.
+
+Why this one: the docs a reader trusts should say slot picking stays future because FantasyCalc has not published a cutoff.

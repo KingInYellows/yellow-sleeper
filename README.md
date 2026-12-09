@@ -10,7 +10,7 @@ This README describes the **v0.3.0 developer prerelease** (current `main`). That
 | --- | --- |
 | `main` | Current installable tree: 11 `dynasty_*` tools, explicit league/user, cache isolation, settings-matched FantasyCalc queries, provider-backed generic PICK rows with labeled static fallback, log redaction, CI |
 | Unmerged PRs `#2` `#3` `#13` `#15` `#16` `#18` | Not on `main`. `#16` ideas (TEP query + cache-by-query-shape + CI skeleton) were **re-implemented here with attribution**, not merged. Closed `#15` CSV overlay and conditional-range ideas are this tree, re-implemented with attribution, not merged |
-| Future | FantasyCalc early/mid/late slot picking, transactions, HTTP/OAuth/Docker, multi-user |
+| Future | FantasyCalc early/mid/late slot picking (waits on a published cutoff), transactions, HTTP/OAuth/Docker, multi-user |
 
 **Non-goals:** HTTP hosting, OAuth, Docker, transaction tools, workbook import, trade submission, multi-user, live API tests, Graphite submit.
 
